@@ -730,6 +730,7 @@ send_stanza_cb (GObject *source,
     {
       /* Sending failed. Cancel this sending operation and all the others
        * pending ones as we won't be able to send any more stanza. */
+      DEBUG ("Failed to send stanza");
       terminate_sending_operations (self, error);
       g_error_free (error);
     }
@@ -760,6 +761,11 @@ send_stanza_cb (GObject *source,
               g_queue_push_tail (priv->unacked_queue,
                   g_object_ref (elem->stanza));
               g_idle_add (request_ack_in_idle, self);
+            }
+          else 
+            {
+              DEBUG ("Non-queue stanza %s",
+                  wocky_stanza_get_top_node (elem->stanza)->name);
             }
         }
 
